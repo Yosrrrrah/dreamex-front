@@ -1,0 +1,276 @@
+/* Conteneur principal */
+.chat-box-container {
+  display: flex;
+  width: 100%;
+  height: 90vh; /* Prend presque toute la hauteur de l'écran */
+  overflow: hidden;
+  position: relative;
+}
+
+/* Arrière-plan global (image avec flou) */
+body {
+  margin: 0;
+  padding: 0;
+  background: url('/reves.jpg') no-repeat center center fixed; /* Chemin vers votre image */
+  background-size: cover;
+  background-color: #010311; /* Couleur de fallback si l'image échoue */
+   /* Appliquer un léger flou à l'image */
+}
+
+/* Barre d'historique (à gauche) */
+.history-container {
+  flex: 0.5; /* Prend 1/5 de l'espace */
+  padding: 10px;
+  background: rgba(206, 211, 214, 0.0); /* Fond semi-transparent */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Chatbot (à droite avec arrière-plan non flou) */
+.chat-container {
+  flex:2 ; /* Prend 2/5 de l'espace */
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-left: 1px solid #ece4e4;
+  background: rgba(95, 95, 99, 0.01); /* Fond semi-transparent pour la chatbox */
+ /* Flou supplémentaire uniquement pour la chatbox */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+/* Zone de dialogue */
+.dialogue-box {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  max-height: calc(95vh - 150px); /* Hauteur dynamique */
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(43, 18, 67, 0.7); /* Fond plus opaque */
+  
+  /* Arrondi des côtés */
+  border-radius: 50px / 25px; /* Arrondi horizontal plus fort */
+  
+  /* Ombres douces */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2), 
+              inset 0 0 10px rgba(255, 255, 255, 0.1);
+
+  /* Effet verre flouté */
+  backdrop-filter: blur(8px);
+}
+
+
+/* Messages de l'utilisateur (alignés à droite) */
+.user-message {
+  text-align: right;
+  color: rgb(248, 232, 255);
+  background: #6e1c59; /* Bleu ciel pour les messages utilisateurs */
+  padding: 10px;
+  border-radius: 10px 10px 0 10px; /* Coin arrondi pour les messages utilisateurs */
+  margin: 5px 0;
+  width: fit-content;
+  max-width: 80%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  
+
+}
+
+/* Messages du bot (alignés à gauche) */
+.bot-message {
+  text-align: left;
+  color: #3f1252;
+  background: #a8acae; /* Blanc cassé pour les messages du bot */
+  padding: 10px;
+  border-radius: 10px 10px 10px 0; /* Coin arrondi pour les messages du bot */
+  margin: 5px 0;
+  width: fit-content;
+  max-width: 80%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Entrée utilisateur */
+.user-input {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  border-top: 1px solid #bfb4b4;
+  width: 100%;
+}
+
+.user-input input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #5b3939;
+  border-radius: 5px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.user-input button {
+  padding: 10px 20px;
+  background: #7829c2; /* Violet pour le bouton envoyer */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.user-input button:hover {
+  background: #4B0082; /* Violet foncé au survol */
+  transform: scale(1.1); /* Effet de zoom */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Ombre au survol */
+}
+
+/* Bouton pour afficher/masquer l'historique (œil) */
+.history-toggle-button {
+  padding: 5px;
+  background: rgba(29, 6, 98, 0.8);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.history-toggle-button:hover {
+  transform: scale(1.1); /* Effet de zoom */
+  box-shadow: 0 4px 10px rgba(146, 83, 83, 0.2); /* Ombre au survol */
+}
+
+/* Conteneur de la liste d'historique */
+.history-list-container {
+  flex: 0.9; /* Prend l'espace restant */
+  overflow-y: auto; /* Scroll vertical si nécessaire */
+  max-height: calc(95vh - 200px); /* Hauteur dynamique */
+  background: rgba(67, 0, 131, 0.9); /* Fond semi-transparent */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
+  color: rgb(234, 227, 227);
+
+  /* Arrondi des côtés */
+  border-radius: 20px / 25px; /* Forme arrondie sur les côtés */
+  padding: 15px;
+}
+
+
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.history-list li {
+  margin: 5px 0;
+  padding: 10px;
+  background: rgba(53, 86, 123, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+  cursor: pointer; /* Indique que les éléments sont cliquables */
+  transition: background 0.3s ease, transform 0.3s ease;
+  color: rgb(214, 233, 221);
+}
+
+.history-list li:hover {
+  background: rgb(40, 21, 99);
+  transform: scale(1.05); /* Effet de léger agrandissement */
+}
+
+/* Boutons historique */
+.history-buttons {
+  display: flex;
+  flex-direction: column; /* Placer les boutons verticalement */
+  gap: 10px; /* Espace entre les boutons */
+  margin-top: 10px;
+  color: white;
+}
+
+.history-clear-button,
+.history-export-button ,
+.history-new-discussion-button{
+  padding: 10px;
+  width: 100%; /* Occupe toute la largeur */
+  background: #2f0450; /* Rose vif pour les boutons */
+  color: rgb(22, 20, 20);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  color: white;
+}
+.history-clear-button:hover,
+.history-export-button:hover,
+.history-new-discussion-button:hover {
+  background: rgba(219, 112, 147, 0.8); /* Rose plus foncé au survol */
+  transform: scale(1); /* Effet de zoom */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Ombre au survol */
+}
+
+/* Bouton "Nouvelle Discussion" */
+.history-new-discussion-button {
+  background: #420a4f; /* Violet avec opacité réduite */
+}
+
+.history-new-discussion-button:hover {
+  background: rgba(75, 0, 130, 0.8); /* Violet foncé au survol */
+}
+
+
+.history-export-button {
+  background: #420a4f; /* Mauve pour le bouton exporter */
+}
+
+.history-export-button:hover {
+  background: #54378d; /* Bleu plus foncé au survol */
+}
+/* Barre de recherche dans l'historique */
+.history-search {
+  width: 93%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(100, 71, 71, 0.2);
+  border-radius: 5px;
+  font-size: 14px;
+  background: #2C3E50;
+}
+
+.history-search::placeholder {
+  color: #101010;
+}
+/* Conteneur du header */
+.header-container {
+  width: 100%;
+  text-align: center; /* Centrer horizontalement */
+  padding: 20px 0; /* Ajouter un espace autour du titre */
+  background: rgba(16, 7, 43, 0.8); /* Fond semi-transparent */
+  backdrop-filter: blur(10px); /* Flou léger derrière le titre */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Ombre subtile pour un effet 3D */
+}
+
+/* Titre principal */
+.header-title {
+  font-size: 2.5rem; /* Taille du texte adaptée */
+  color: #6D44B8; /* Couleur mauve pour refléter l'univers des rêves */
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2); /* Ombre douce autour du texte */
+  margin: 0; /* Supprimer les marges par défaut */
+}
+
+/* Responsive design pour petit écran */
+@media (max-width: 768px) {
+  .header-title {
+    font-size: 2rem; /* Réduire la taille du texte sur mobile */
+  }
+}
+
+
+
+
+
